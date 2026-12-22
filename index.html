@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property Site Visit Form</title>
+<style>
+:root{--navy:#18324b;--teal:#168a88;--bg:#f2f6f8;--line:#d4e0e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,sans-serif;color:#263746}
+header{background:var(--navy);color:white;padding:18px 16px;border-radius:0 0 18px 18px}
+header h1{font-size:21px;margin:0 0 6px}header p{margin:0;font-size:12px;color:#dce9ef}
+main{max-width:850px;margin:14px auto;padding:0 12px 30px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;background:var(--teal);color:white}
+button.secondary{background:var(--navy)}button.light{background:#e0ecef;color:var(--navy)}
+section{background:white;border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}
+h2{font-size:15px;color:var(--navy);margin:0 0 12px;padding:8px 10px;background:#eaf4f3;border-left:4px solid var(--teal);border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:#34495a}
+input,textarea,select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #cbd8df;border-radius:8px;font:14px Arial;background:#fff;color:#263746}
+textarea{min-height:70px;resize:vertical}.wide{grid-column:1/-1}
+.note{font-size:12px;color:#5b6b75;line-height:1.5}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media print{body{background:white}header{border-radius:0;padding:10px}main{margin:0;max-width:none;padding:0} .actions,.note{display:none}section{break-inside:avoid;margin:7px 0;padding:9px}input,textarea,select{border:0;border-bottom:1px solid #888;border-radius:0;padding:5px 2px}h2{padding:5px;font-size:12px}label{font-size:10px}}
+</style>
+</head>
+<body>
+<header><h1>PROPERTY SITE VISIT FORMAT</h1><p>ER. SUDARSHAN TIWARI · 9302741168 / 9806610187</p></header>
+<main>
+<div class="actions">
+<button onclick="saveForm()">Save</button>
+<button class="secondary" onclick="window.print()">Download / Print PDF</button>
+<button class="light" onclick="shareForm()">WhatsApp / Share</button>
+<button class="light" onclick="clearForm()">Clear Form</button>
+</div>
+<p class="note">जानकारी भरें और Save दबाएं। यह फॉर्म इसी मोबाइल/ब्राउज़र में सेव होगा। PDF बनाने के लिए “Download / Print PDF” दबाएं और Print विकल्प में “Save as PDF” चुनें। फिर PDF WhatsApp पर भेजें।</p>
+<form id="visit">
+<section><h2>01 · Visit & Customer Details</h2><div class="grid">
+<div><label>1. Company name<input name="1"></label></div>
+<div><label>2. Date of visit<input name="2" placeholder="DD/MM/YY"></label></div>
+<div><label>3. Visited by<input name="3"></label></div>
+<div><label>4. Applicant / customer name<input name="4"></label></div>
+<div><label>5. Property owner name<input name="5"></label></div>
+<div><label>6. Contact person & mobile<input name="6"></label></div>
+<div><label>8. Occupied status<input name="8"></label></div>
+</div></section>
+<section><h2>02 · Property Address</h2><div class="grid">
+<div class="wide"><label>11. Property address<textarea name="11"></textarea></label></div>
+<div><label>12. House / plot no.<input name="12"></label></div><div><label>14. Survey no.<input name="14"></label></div>
+<div><label>15. PIN code<input name="15"></label></div><div><label>16. Landmark<input name="16"></label></div>
+<div><label>17. Street name & no.<input name="17"></label></div><div><label>18. Village / colony<input name="18"></label></div>
+<div><label>19. Tehsil & district<input name="19"></label></div>
+</div></section>
+<section><h2>03 · Property Profile & Approach</h2><div class="grid">
+<div><label>21. Current usage<input name="21"></label></div><div><label>23. Property condition<input name="23" placeholder="Good / Average / Poor"></label></div>
+<div><label>25. Locality class<input name="25" placeholder="Lower / Middle / High"></label></div><div><label>26. Property type<input name="26" placeholder="Plot / Shop / House"></label></div>
+<div><label>27. Year of construction<input name="27"></label></div><div><label>28. Demarcation<input name="28" placeholder="Yes / No"></label></div>
+<div><label>29. Approach road condition<input name="29"></label></div><div><label>30. Road width (feet)<input name="30"></label></div>
+</div></section>
+<section><h2>04 · Access & Boundaries</h2><div class="grid">
+<div><label>32. Public transport / basic facilities<input name="32"></label></div><div><label>33. Railway station & distance<input name="33"></label></div>
+<div><label>34. Bus stop & distance<input name="34"></label></div><div><label>35. Demolition risk<input name="35" placeholder="Yes / No"></label></div>
+<div><label>36. East boundary<input name="36"></label></div><div><label>37. West boundary<input name="37"></label></div>
+<div><label>38. North boundary<input name="38"></label></div><div><label>39. South boundary<input name="39"></label></div>
+</div></section>
+<section><h2>05 · Risk & Structure Checks</h2><div class="grid">
+<div><label>40. High-tension line overhead?<input name="40" placeholder="Yes / No"></label></div><div><label>41. Water body nearby?<input name="41" placeholder="Yes / No"></label></div>
+<div><label>42. Legal notice on property?<input name="42" placeholder="Yes / No"></label></div><div><label>43. Cremation / graveyard nearby?<input name="43" placeholder="Yes / No"></label></div>
+<div><label>44. Structure type<input name="44" placeholder="RCC / Load bearing / Tin / Kacha / Mix"></label></div>
+<div><label>45. Rooms / kitchen / toilets / shops<input name="45"></label></div>
+<div><label>46. Plot rate range<input name="46"></label></div><div><label>47. Road widening affected?<input name="47" placeholder="Yes / No"></label></div>
+<div><label>48. Distance from road centre (ft)<input name="48"></label></div>
+</div></section>
+<section><h2>06 · Documents & Attachments</h2><div class="grid">
+<div><label>49. Electricity bill attached?<input name="49" placeholder="Yes / No"></label></div><div><label>50. Customer Aadhaar attached?<input name="50" placeholder="Yes / No"></label></div>
+<div><label>51. Compass attached?<input name="51" placeholder="Yes / No"></label></div><div><label>52. Electricity meter attached?<input name="52" placeholder="Yes / No"></label></div>
+<div><label>53. MP Kisan app attached?<input name="53" placeholder="Yes / No"></label></div>
+</div></section>
+<section><h2>07 · Built-up Area & Plot Measurements</h2><div class="grid">
+<div><label>54. Ground floor BUA (sq.ft.)<input name="54"></label></div><div><label>55. First floor BUA (sq.ft.)<input name="55"></label></div>
+<div><label>56. Second floor BUA (sq.ft.)<input name="56"></label></div><div><label>57. Third floor BUA (sq.ft.)<input name="57"></label></div>
+<div><label>58. Plot length (ft)<input name="58"></label></div><div><label>59. Plot width (ft)<input name="59"></label></div>
+<div><label>60. Total plot area (sq.ft.)<input name="60"></label></div>
+</div></section>
+<section><h2>08 · Property Sketch / Layout</h2><label>Sketch details / directions<textarea name="sketch" placeholder="यहाँ नक्शे का विवरण लिखें; चाहें तो PDF में हाथ से भी नक्शा बना सकते हैं।"></textarea></label><div class="grid" style="margin-top:10px"><div><label>Inspector signature<input name="inspector_signature"></label></div><div><label>Customer signature<input name="customer_signature"></label></div></div></section>
+</form>
+</main>
+<script>
+const form=document.getElementById('visit'), key='property_site_visit_form_v1';
+function saveForm(){const d={};new FormData(form).forEach((v,k)=>d[k]=v);localStorage.setItem(key,JSON.stringify(d));alert('फॉर्म इसी ब्राउज़र में सेव हो गया।');}
+function loadForm(){try{const d=JSON.parse(localStorage.getItem(key)||'{}');Object.entries(d).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v;});}catch(e){}}
+function clearForm(){if(confirm('क्या सभी भरी हुई जानकारी साफ करनी है?')){form.reset();localStorage.removeItem(key);}}
+async function shareForm(){saveForm();const msg='Property Site Visit Format भर लिया है। PDF बनाने के लिए Print / Save as PDF करें और WhatsApp पर भेजें।';if(navigator.share){try{await navigator.share({title:'Property Site Visit Format',text:msg});}catch(e){}}else{window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}}
+form.addEventListener('input',()=>{const d={};new FormData(form).forEach((v,k)=>d[k]=v);localStorage.setItem(key,JSON.stringify(d));});
+loadForm();
+</script>
+</body></html>
